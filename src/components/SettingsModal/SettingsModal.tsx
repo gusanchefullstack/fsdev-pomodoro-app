@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import type { AppSettings, FontChoice, AccentColor } from '../../types'
 import styles from './SettingsModal.module.css'
 import closeIcon from '../../../assets/icon-close.svg'
@@ -22,6 +22,10 @@ const COLOR_OPTIONS: { value: AccentColor; hex: string; label: string }[] = [
   { value: 'cyan', hex: '#70f3f8', label: 'Cyan' },
   { value: 'purple', hex: '#d881f8', label: 'Purple' },
 ]
+
+// Selects keyboard-reachable elements (excludes explicit tabIndex=-1)
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]):not([tabindex="-1"]), input:not([disabled])'
 
 function TimeInput({
   label,
@@ -72,6 +76,63 @@ export default function SettingsModal({ settings, onApply, onClose }: SettingsMo
   const [times, setTimes] = useState(settings.times)
   const [font, setFont] = useState<FontChoice>(settings.font)
   const [color, setColor] = useState<AccentColor>(settings.color)
+  const modalRef = useRef<HTMLDivElement>(null)
+  const fontGroupRef = useRef<HTMLDivElement>(null)
+  const colorGroupRef = useRef<HTMLDivElement>(null)
+
+  // Move initial focus into the modal when it opens
+  useEffect(() => {
+    const first = modalRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)
+    first?.focus()
+  }, [])
+
+  // Escape to close + Tab focus trap (events bubble up from modal content)
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusable = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        )
+        if (focusable.length === 0) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+    },
+    [onClose],
+  )
+
+  function handleRadioKeyDown<T extends string>(
+    e: React.KeyboardEvent<HTMLDivElement>,
+    options: T[],
+    currentValue: T,
+    onChange: (v: T) => void,
+    groupRef: React.RefObject<HTMLDivElement>,
+  ) {
+    const currentIdx = options.indexOf(currentValue)
+    let nextIdx: number | null = null
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (currentIdx + 1) % options.length
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp')
+      nextIdx = (currentIdx - 1 + options.length) % options.length
+    else if (e.key === 'Home') nextIdx = 0
+    else if (e.key === 'End') nextIdx = options.length - 1
+    if (nextIdx !== null) {
+      e.preventDefault()
+      onChange(options[nextIdx])
+      const buttons = groupRef.current?.querySelectorAll<HTMLElement>('[role="radio"]')
+      buttons?.[nextIdx]?.focus()
+    }
+  }
 
   function updateTime(key: keyof typeof times, value: number) {
     setTimes(prev => ({ ...prev, [key]: value }))
@@ -82,8 +143,19 @@ export default function SettingsModal({ settings, onApply, onClose }: SettingsMo
   }
 
   return (
-    <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="settings-title">
-      <div className={styles.modal}>
+    <div
+      className={styles.overlay}
+      onClick={onClose}
+      onKeyDown={handleKeyDown}
+    >
+      <div
+        ref={modalRef}
+        className={styles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        onClick={e => e.stopPropagation()}
+      >
         {/* Header */}
         <div className={styles.modalHeader}>
           <h2 id="settings-title" className={styles.title}>Settings</h2>
@@ -114,13 +186,22 @@ export default function SettingsModal({ settings, onApply, onClose }: SettingsMo
         {/* Font section */}
         <section className={styles.sectionRow} aria-labelledby="font-title">
           <h3 id="font-title" className={styles.sectionTitle}>FONT</h3>
-          <div className={styles.fontPicker} role="radiogroup" aria-labelledby="font-title">
+          <div
+            ref={fontGroupRef}
+            className={styles.fontPicker}
+            role="radiogroup"
+            aria-labelledby="font-title"
+            onKeyDown={e =>
+              handleRadioKeyDown(e, FONT_OPTIONS.map(o => o.value), font, setFont, fontGroupRef)
+            }
+          >
             {FONT_OPTIONS.map(opt => (
               <button
                 key={opt.value}
                 type="button"
                 role="radio"
                 aria-checked={font === opt.value}
+                tabIndex={font === opt.value ? 0 : -1}
                 className={`${styles.fontBtn} ${font === opt.value ? styles.fontBtnActive : ''}`}
                 style={{ fontFamily: opt.style }}
                 onClick={() => setFont(opt.value)}
@@ -137,13 +218,22 @@ export default function SettingsModal({ settings, onApply, onClose }: SettingsMo
         {/* Color section */}
         <section className={styles.sectionRow} aria-labelledby="color-title">
           <h3 id="color-title" className={styles.sectionTitle}>COLOR</h3>
-          <div className={styles.colorPicker} role="radiogroup" aria-labelledby="color-title">
+          <div
+            ref={colorGroupRef}
+            className={styles.colorPicker}
+            role="radiogroup"
+            aria-labelledby="color-title"
+            onKeyDown={e =>
+              handleRadioKeyDown(e, COLOR_OPTIONS.map(o => o.value), color, setColor, colorGroupRef)
+            }
+          >
             {COLOR_OPTIONS.map(opt => (
               <button
                 key={opt.value}
                 type="button"
                 role="radio"
                 aria-checked={color === opt.value}
+                tabIndex={color === opt.value ? 0 : -1}
                 className={`${styles.colorBtn} ${color === opt.value ? styles.colorBtnActive : ''}`}
                 style={{ backgroundColor: opt.hex }}
                 onClick={() => setColor(opt.value)}
