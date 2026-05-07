@@ -117,7 +117,7 @@ export default function SettingsModal({ settings, onApply, onClose }: SettingsMo
     options: T[],
     currentValue: T,
     onChange: (v: T) => void,
-    groupRef: React.RefObject<HTMLDivElement>,
+    groupRef: React.RefObject<HTMLDivElement | null>,
   ) {
     const currentIdx = options.indexOf(currentValue)
     let nextIdx: number | null = null
