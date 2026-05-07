@@ -1,0 +1,259 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 28, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1.5rem;
+}
+
+.modal {
+  background: var(--color-modal-bg);
+  border-radius: var(--radius-modal);
+  width: 100%;
+  max-width: 33.75rem;
+  position: relative;
+}
+
+/* ── Header ── */
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 2.5rem 1.75rem;
+}
+
+.title {
+  font-family: var(--font-family);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-label);
+  letter-spacing: -0.35px;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  display: flex;
+}
+
+.closeBtn:hover {
+  opacity: 1;
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-modal-divider);
+  margin: 0;
+}
+
+/* ── Sections ── */
+.section {
+  padding: 1.5rem 2.5rem;
+}
+
+.sectionRow {
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  font-family: var(--font-family);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.3125rem;
+  color: var(--color-label);
+  margin-bottom: 1.125rem;
+}
+
+.sectionRow .sectionTitle {
+  margin-bottom: 0;
+}
+
+/* ── Time inputs ── */
+.timeInputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timeInputGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timeLabel {
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-label-inactive);
+}
+
+.stepperWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 8.75rem;
+  height: 3rem;
+  background: var(--color-input-bg);
+  border-radius: 0.625rem;
+  padding: 0 1rem;
+  justify-content: space-between;
+}
+
+.stepperInput {
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-label);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 3.5rem;
+  -moz-appearance: textfield;
+}
+
+.stepperInput::-webkit-outer-spin-button,
+.stepperInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.arrowBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  opacity: 0.25;
+  transition: opacity 0.2s;
+}
+
+.arrowBtn:hover {
+  opacity: 1;
+}
+
+/* ── Font picker ── */
+.fontPicker {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.fontBtn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--color-input-bg);
+  color: var(--color-label);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.fontBtn:hover {
+  background: var(--color-label);
+  color: #ffffff;
+}
+
+.fontBtnActive {
+  background: var(--color-label);
+  color: #ffffff;
+}
+
+/* ── Color picker ── */
+.colorPicker {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.colorBtn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.colorBtn:hover {
+  transform: scale(1.1);
+}
+
+/* Checkmark on active color */
+.colorBtnActive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M10 20l8 8L30 14" stroke="%231E213F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / 60% no-repeat;
+}
+
+/* ── Apply button ── */
+.applyBtn {
+  display: block;
+  width: 8.75rem;
+  height: 3.3125rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 auto;
+  position: relative;
+  top: 1.6875rem;
+  transition: opacity 0.2s;
+}
+
+.applyBtn:hover {
+  opacity: 0.85;
+}
+
+/* ── Responsive ── */
+@media (min-width: 48rem) {
+  .modalHeader {
+    padding: 2.125rem 2.5rem 1.75rem;
+  }
+
+  .timeInputs {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .timeInputGroup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    flex: 1;
+  }
+
+  .stepperWrap {
+    width: 100%;
+  }
+}

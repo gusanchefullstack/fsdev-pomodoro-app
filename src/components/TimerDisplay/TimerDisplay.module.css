@@ -1,0 +1,117 @@
+/* Mobile-first: 291px ring */
+
+.wrapper {
+  position: relative;
+  width: 18.125rem;   /* 290px */
+  height: 18.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer decorative shell: layered box-shadow creates the 3-D ring */
+.outerRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(315deg, #2e325a, #0e112a);
+  box-shadow:
+    -3.125rem -3.125rem 6.25rem #272c5a,
+    3.125rem 3.125rem 6.25rem #121530;
+}
+
+.innerCircle {
+  position: relative;
+  width: 15.625rem;   /* 250px */
+  height: 15.625rem;
+  border-radius: 50%;
+  background: var(--color-timer-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.svg {
+  position: absolute;
+  inset: -0.625rem;  /* bleed slightly outside inner circle */
+  width: calc(100% + 1.25rem);
+  height: calc(100% + 1.25rem);
+}
+
+.track {
+  stroke: var(--color-bg-dark);
+}
+
+.progress {
+  stroke: var(--color-accent);
+  transition: stroke-dashoffset 1s linear;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.time {
+  font-family: var(--font-family);
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.25rem;
+  line-height: 1;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+.actionBtn {
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.8125rem;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  padding-left: 0.8125rem; /* offset letter-spacing on last char */
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.actionBtn:hover {
+  color: var(--color-accent);
+}
+
+/* Tablet: 366px ring */
+@media (min-width: 48rem) {
+  .wrapper {
+    width: 25.625rem;  /* 410px */
+    height: 25.625rem;
+  }
+
+  .innerCircle {
+    width: 22.5rem;  /* 360px */
+    height: 22.5rem;
+  }
+
+  .time {
+    font-size: 6.25rem;
+  }
+}
+
+/* Desktop: 410px outer, same as tablet */
+@media (min-width: 90rem) {
+  .wrapper {
+    width: 25.9375rem;
+    height: 25.9375rem;
+  }
+
+  .innerCircle {
+    width: 22.9375rem;
+    height: 22.9375rem;
+  }
+}

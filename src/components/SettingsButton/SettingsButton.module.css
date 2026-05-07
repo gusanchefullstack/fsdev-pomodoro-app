@@ -1,0 +1,22 @@
+.btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  margin-top: 3.75rem;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  opacity: 1;
+}
+
+@media (min-width: 48rem) {
+  .btn {
+    margin-top: 4rem;
+  }
+}
