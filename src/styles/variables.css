@@ -1,0 +1,74 @@
+/* Design tokens — colors, fonts, spacing */
+
+:root {
+  /* Background colors */
+  --color-bg: #1e213f;
+  --color-bg-dark: #161932;
+  --color-timer-bg: #161932;
+  --color-timer-shadow-outer: #0e112a;
+  --color-timer-shadow-inner: #2e325a;
+  --color-tab-bg: #161932;
+
+  /* Accent colors — overridden by theme class */
+  --color-accent: #f87070;
+
+  /* Text colors */
+  --color-text-primary: #d7e0ff;
+  --color-text-secondary: #d7e0ff;
+  --color-text-inactive: rgba(215, 224, 255, 0.4);
+  --color-text-dark: #1e213f;
+
+  /* Modal */
+  --color-modal-bg: #ffffff;
+  --color-modal-divider: #e3e1e1;
+  --color-input-bg: #eff1fa;
+  --color-label: #1e213f;
+  --color-label-inactive: rgba(30, 33, 63, 0.4);
+
+  /* Font families — overridden by theme class */
+  --font-family: 'Kumbh Sans', sans-serif;
+
+  /* Font sizes */
+  --font-size-logo: 1.5rem;        /* 24px */
+  --font-size-timer: 5rem;         /* 80px */
+  --font-size-timer-mobile: 5rem;
+  --font-size-timer-label: 0.875rem; /* 14px */
+  --font-size-tab: 0.75rem;        /* 12px */
+  --font-size-tab-desktop: 0.875rem;
+  --font-size-modal-title: 1.75rem; /* 28px */
+  --font-size-modal-label: 0.6875rem; /* 11px */
+  --font-size-apply-btn: 1rem;     /* 16px */
+  --font-size-stepper: 0.875rem;   /* 14px */
+
+  /* Letter spacing */
+  --letter-spacing-timer-label: 0.9375rem;
+  --letter-spacing-tab: 0.25rem;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Border radius */
+  --radius-pill: 3.375rem;
+  --radius-circle: 50%;
+  --radius-modal: 0.9375rem;
+  --radius-stepper: 0.625rem;
+
+  /* Timer ring */
+  --ring-size: 26.875rem;   /* 430px — desktop */
+  --ring-size-mobile: 18.1875rem; /* 291px */
+  --ring-stroke: 11px;
+}
+
+/* ─── Accent color themes ─── */
+.accent-red   { --color-accent: #f87070; }
+.accent-cyan  { --color-accent: #70f3f8; }
+.accent-purple { --color-accent: #d881f8; }
+
+/* ─── Font themes ─── */
+.font-kumbh   { --font-family: 'Kumbh Sans', sans-serif; }
+.font-roboto  { --font-family: 'Roboto Slab', serif; }
+.font-space   { --font-family: 'Space Mono', monospace; }
