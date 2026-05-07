@@ -49,7 +49,7 @@ Users should be able to:
 ### Links
 
 - Solution URL: [GitHub Repository](https://github.com/gusanchefullstack/fsdev-pomodoro-app)
-- Live Site URL: [Add live URL here]
+- Live Site URL: [fsdev-pomodoro-app.vercel.app](https://fsdev-pomodoro-app.vercel.app)
 
 ---
 
